@@ -1,0 +1,17 @@
+{
+  "name": "clarinote-api",
+  "version": "1.0.0",
+  "description": "API locale de ClariNote : titre, résumé et mots-clés avec Ollama.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

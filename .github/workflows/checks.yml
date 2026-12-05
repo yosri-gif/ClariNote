@@ -1,0 +1,27 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check API JavaScript
+        run: node --check 'clarinote api/server.js'
+      - name: Check mobile JavaScript
+        shell: bash
+        run: |
+          for file in clarinotemobile/app/*.js; do
+            node --input-type=module --check < "$file"
+          done
+      - name: Validate metadata and XML
+        run: python3 scripts/check_sources.py
