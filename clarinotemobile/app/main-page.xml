@@ -1,0 +1,52 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo">
+
+    <ActionBar title="ClariNote" />
+
+    <ScrollView>
+        <StackLayout padding="20">
+
+            <Label text="Entre un texte à analyser"
+                   fontSize="22"
+                   fontWeight="bold"
+                   textWrap="true" />
+
+            <TextView id="texteSource"
+                      text="{{ texte }}"
+                      hint="Écris ou colle ton texte ici..."
+                      height="180"
+                      fontSize="16"
+                      marginTop="12" />
+
+            <Button text="Analyser"
+                    tap="onAnalyser"
+                    isEnabled="{{ !chargement }}"
+                    class="-primary" />
+
+            <ActivityIndicator busy="{{ chargement }}" />
+
+            <Label text="{{ erreur }}"
+                   color="red"
+                   textWrap="true" />
+
+            <Label text="Titre"
+                   fontSize="20"
+                   fontWeight="bold"
+                   marginTop="20" />
+            <Label text="{{ titre }}" textWrap="true" />
+
+            <Label text="Résumé"
+                   fontSize="20"
+                   fontWeight="bold"
+                   marginTop="16" />
+            <Label text="{{ resume }}" textWrap="true" />
+
+            <Label text="Mots-clés"
+                   fontSize="20"
+                   fontWeight="bold"
+                   marginTop="16" />
+            <Label text="{{ motsCles }}" textWrap="true" />
+
+        </StackLayout>
+    </ScrollView>
+</Page>
